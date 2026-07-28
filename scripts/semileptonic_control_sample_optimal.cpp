@@ -29,6 +29,7 @@
 #include "ErrorLogs.h"
 #include "interference.h"
 #include "inc/KLOETools.h"
+#include <TSystem.h>
 
 #include <BRCorrectionFactors.h>
 
@@ -45,6 +46,7 @@ enum class HistogramType
   R_CHARGED,
   R_NEUTRAL,
   Q_MISS,
+  ANGLE_BETWEEN_CHARGED_TRACKS,
   UNKNOWN
 };
 
@@ -54,6 +56,8 @@ enum class HistogramType2D
   ENERGY_SIX_GAMMA_VS_ENERGY_FOUR_GAMMA,
   NEUTRAL_SIX_GAMMA_INV_MASS_VS_R_NEUTRAL,
   NEUTRAL_FOUR_GAMMA_INV_MASS_VS_R_NEUTRAL,
+  PI01_FIT_VS_PI02_FIT,
+  TRK1_DT_VS_TRK2_DT,
   UNKNOWN
 };
 
@@ -68,7 +72,8 @@ const std::vector<HistogramType> AllHistogramTypes = {
     HistogramType::BEST_ERROR_SIX_GAMMA,
     HistogramType::R_CHARGED,
     HistogramType::R_NEUTRAL,
-    HistogramType::Q_MISS
+    HistogramType::Q_MISS,
+    HistogramType::ANGLE_BETWEEN_CHARGED_TRACKS
 };
 
 const std::vector<HistogramType> RatioPlots = {
@@ -95,7 +100,9 @@ const std::vector<HistogramType2D> AllHistogramTypes2D = {
     HistogramType2D::DELTA_T_FIT_VS_NEUTRAL_FOUR_GAMMA_INV_MASS,
     HistogramType2D::ENERGY_SIX_GAMMA_VS_ENERGY_FOUR_GAMMA,
     HistogramType2D::NEUTRAL_SIX_GAMMA_INV_MASS_VS_R_NEUTRAL,
-    HistogramType2D::NEUTRAL_FOUR_GAMMA_INV_MASS_VS_R_NEUTRAL};
+    HistogramType2D::NEUTRAL_FOUR_GAMMA_INV_MASS_VS_R_NEUTRAL,
+    HistogramType2D::PI01_FIT_VS_PI02_FIT,
+    HistogramType2D::TRK1_DT_VS_TRK2_DT};
 
 struct HistoConfig
 {
@@ -122,7 +129,7 @@ const std::map<HistogramType, HistoConfig> HistoRegistry = {
     {HistogramType::NEUTRAL_SIX_GAMMA_INV_MASS,
      {"h_invMassNeutralSix_", "Invariant Mass of Neutral Kaon (6 gammas);m^{inv}_{6#gamma} [MeV/c^{2}];Counts", 100, 0.0, 1000.0}},
     {HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS,
-     {"h_invMassNeutralFour_", "Invariant Mass of Neutral Kaon (4 gammas);m^{inv}_{4#gamma} [MeV/c^{2}];Counts", 100, 300.0, 600.0}},
+     {"h_invMassNeutralFour_", "Invariant Mass of Neutral Kaon (4 gammas);m^{inv}_{4#gamma} [MeV/c^{2}];Counts", 100, 0.0, 1000.0}},
     {HistogramType::CHARGED_INV_MASS,
      {"h_invMassCharged_", "Invariant Mass of Charged Kaon;m^{inv}_{K_{+-}} [MeV/c^{2}];Counts", 100, 0.0, 505.0}},
     {HistogramType::CHI2_SIGNAL_KIN_FIT,
@@ -140,7 +147,9 @@ const std::map<HistogramType, HistoConfig> HistoRegistry = {
     {HistogramType::R_NEUTRAL,
      {"h_rNeutral_", "R_{neutral};R_{neutral} [cm];Counts", 100, 0.0, 300.0}},
     {HistogramType::Q_MISS,
-     {"h_qMiss_", "Missing energy;Q_{miss} [MeV];Counts", 100, 0.0, 500.0}}};
+     {"h_qMiss_", "Missing energy;Q_{miss} [MeV];Counts", 100, 0.0, 500.0}},
+    {HistogramType::ANGLE_BETWEEN_CHARGED_TRACKS,
+     {"h_angleBetweenChargedTracks_", "Angle between charged tracks;#alpha_{ch-ch} [deg];Counts", 100, 40.0, 180.0}}};
 
 const std::map<HistogramType2D, HistoConfig2D> HistoRegistry2D = {
     {HistogramType2D::DELTA_T_FIT_VS_NEUTRAL_FOUR_GAMMA_INV_MASS,
@@ -150,9 +159,13 @@ const std::map<HistogramType2D, HistoConfig2D> HistoRegistry2D = {
     {HistogramType2D::NEUTRAL_SIX_GAMMA_INV_MASS_VS_R_NEUTRAL,
      {"h_invMassNeutralSix_vs_rNeutral_", "Invariant Mass of Neutral Kaon (6 gammas) vs R_{neutral};R_{neutral} [cm];m^{inv}_{6#gamma} [MeV/c^{2}]", 100, 0.0, 300.0, 100, 0.0, 1000.0}},
     {HistogramType2D::NEUTRAL_FOUR_GAMMA_INV_MASS_VS_R_NEUTRAL,
-     {"h_invMassNeutralFour_vs_rNeutral_", "Invariant Mass of Neutral Kaon (4 gammas) vs R_{neutral};R_{neutral} [cm];m^{inv}_{4#gamma} [MeV/c^{2}]", 100, 0.0, 300.0, 100, 0.0, 1000.0}}};
+     {"h_invMassNeutralFour_vs_rNeutral_", "Invariant Mass of Neutral Kaon (4 gammas) vs R_{neutral};R_{neutral} [cm];m^{inv}_{4#gamma} [MeV/c^{2}]", 100, 0.0, 300.0, 100, 0.0, 1000.0}},
+    {HistogramType2D::PI01_FIT_VS_PI02_FIT,
+     {"h_pi01Fit_vs_pi02Fit_", "Pi01 Fit vs Pi02 Fit;#pi^{0}_{1} Fit [MeV/c^{2}];#pi^{0}_{2} Fit [MeV/c^{2}]", 100, 0.0, 500.0, 100, 0.0, 500.0}},
+    {HistogramType2D::TRK1_DT_VS_TRK2_DT,
+     {"h_trk1DT_vs_trk2DT_", "Track 1 Delta T vs Track 2 Delta T;#Delta t_{trk1} [ns];#Delta t_{trk2} [ns]", 100, -15.0, 15.0, 100, -15.0, 15.0}}};
 
-int semileptonic_control_sample(const std::string &host, const std::string &hypothesis)
+int semileptonic_control_sample(const std::string &host, const std::string &hypothesis, int fileNumber)
 {
   gROOT->SetBatch(kTRUE);
   gErrorIgnoreLevel = kSysError;
@@ -166,7 +179,7 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
   KLOE::interference interf;
 
   TChain *chain = new TChain("h1");
-  KloeTools::LoadHypothesisChains(chain, host, hypothesis, 10);
+  KloeTools::LoadHypothesisChains(chain, host, hypothesis, fileNumber);
 
   TTreeReader reader(chain);
 
@@ -185,16 +198,22 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
   TTreeReaderArray<double> Kchboost(reader, "Kchboost");
   TTreeReaderArray<double> KchrecFit(reader, "KchrecFit");
   TTreeReaderArray<double> KchrecClosest(reader, "KchrecClosest");
+  TTreeReaderArray<double> trk1(reader, "trk1");
+  TTreeReaderArray<double> trk2(reader, "trk2");
   TTreeReaderArray<double> trk1Fit(reader, "trk1Fit");
   TTreeReaderArray<double> trk2Fit(reader, "trk2Fit");
   TTreeReaderArray<double> pi01Fit(reader, "pi01Fit");
   TTreeReaderArray<double> pi02Fit(reader, "pi02Fit");
+  TTreeReaderArray<double> ip(reader, "ip");
 
   TTreeReaderValue<double> Bx(reader, "Bx");
   TTreeReaderValue<double> By(reader, "By");
   TTreeReaderValue<double> Bz(reader, "Bz");
   TTreeReaderValue<double> minv4gam(reader, "minv4gam");
   TTreeReaderValue<double> Qmiss(reader, "Qmiss");
+
+  TTreeReaderArray<double> trk1DT(reader, "trk1DT");
+  TTreeReaderArray<double> trk2DT(reader, "trk2DT");
 
   TTreeReaderValue<int> goodClustersTriangleSize(reader, "goodClustersTriangleSize");
   TTreeReaderValue<int> goodClustersTriKinFitSize(reader, "goodClustersTriKinFitSize");
@@ -270,8 +289,39 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
     return ((pi01Fit[5] - pi0Mass1_mean) - (pi02Fit[5] - pi0Mass2_mean)) / std::sqrt(2);
   };
 
+  auto angleBetweenChargedPionsCM = [&]()
+  {
+    TVector3 KchrecGeometrical(Kchboost[6] - ip[0],
+                               Kchboost[7] - ip[1],
+                               Kchboost[8] - ip[2]);
+
+    Double_t KchrecMom = sqrt(std::pow(Kchboost[3], 2) - std::pow(PhysicsConstants::mK0, 2));
+    Double_t Norm = KchrecGeometrical.Mag();
+    KchrecGeometrical = KchrecGeometrical * (KchrecMom / Norm);
+
+    TVector3 boost(-KchrecGeometrical.X() / Kchboost[3],
+                   -KchrecGeometrical.Y() / Kchboost[3],
+                   -KchrecGeometrical.Z() / Kchboost[3]);
+
+    TLorentzVector pi1Vec(trk1[0], trk1[1], trk1[2], trk1[3]);
+    TLorentzVector pi2Vec(trk2[0], trk2[1], trk2[2], trk2[3]);
+
+    // Boost to CM frame
+    pi1Vec.Boost(boost);
+    pi2Vec.Boost(boost);
+
+    return pi1Vec.Angle(pi2Vec.Vect()) / M_PI * 180.0; // Return angle in degrees
+  };
+
   std::map<std::string, int> channelCounts;
 
+  int mcFilesCount = KloeTools::countFiles(chain, true);
+  int dataFilesCount = KloeTools::countFiles(chain, false);
+  double luminosityCorrFactor = (double)dataFilesCount / (double)mcFilesCount;
+
+  std::cout << "[+] Number of MC files: " << mcFilesCount << std::endl;
+  std::cout << "[+] Number of Data files: " << dataFilesCount << std::endl;
+  std::cout << "[+] Luminosity correction factor: " << luminosityCorrFactor << std::endl;
   int threeInitialEvents = chain->GetEntries("mcflag==1 && (mctruth == -1 || mctruth == 0 || mctruth == 5)");
   int threeEventsAfterErrors = chain->GetEntries("mcflag==1 && (mctruth == 0 || mctruth == 5)");
   int threeEventsAfterSelection = chain->GetEntries("mcflag==1 && (mctruth == 5)");
@@ -280,29 +330,24 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
   std::cout << "[+] Events after removing errors (mcflag==1 && (mctruth == 0 || mctruth == 4)): " << threeEventsAfterErrors << std::endl;
   std::cout << "[+] Events after selection (mcflag==1 && (mctruth == 4)): " << threeEventsAfterSelection << std::endl;
 
-  int chosenMctruthComparison = 6;
+  int chosenMctruthComparison = 5;
 
   while (reader.Next())
   {
     bool isEvent = (*mcflag == 1 && (*mctruth != 0 && *mctruth != -1)) || *mcflag == 0;
-
-    double invMassChCentered = Kchrec[5] - 497.605; // Mass of charged kaon in MeV/c^2
-    bool signalCut = (/**Chi2SignalKinFit < 30.0 && abs(invMassChCentered) < 3 * 0.879 &&*/ abs(u()) <= 8.085754304 && abs(v()) <= 11.514665004);
+    bool signalCut = Kchrec[5] < 490 && Kchrec[5] > 300 && (abs(u()) <= 8.085754304 && abs(v()) <= 11.514665004);
 
     bool globalCuts = KloeTools::PassesGlobalCuts(KchrecFit, KnerecFit, Knerec, KchrecClosest,
-                                                  trk1Fit, trk2Fit,
-                                                  *Bx, *By, *Bz, *minv4gam, KnerecSix[5], ellipse_cut);
+                                                  trk1, trk2,
+                                                  *Bx, *By, *Bz, *minv4gam, KnerecSix[5], ellipse_cut, "SEMILEPTONIC");
 
-    bool clusNum = (*goodClustersTriKinFitSize == 4);
+    bool clusNum = (*goodClustersTriKinFitSize == 5);
 
     if (!isEvent)
       continue;
 
     if (!signalCut || !globalCuts)
       continue;
-
-    // if (!clusNum)
-    //   continue;
 
     std::string channel = (std::string)KLOE::channName.at(*mctruth);
 
@@ -314,7 +359,7 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
     double R_neutral = std::sqrt(KnerecSix[6] * KnerecSix[6] + KnerecSix[7] * KnerecSix[7] + KnerecSix[8] * KnerecSix[8]);
 
     histograms1D[HistogramType::NEUTRAL_SIX_GAMMA_INV_MASS][channel]->Fill(KnerecSix[5]);
-    histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS][channel]->Fill(Knerec[5]);
+    histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS][channel]->Fill(*minv4gam);
     histograms1D[HistogramType::CHARGED_INV_MASS][channel]->Fill(Kchrec[5]);
     histograms1D[HistogramType::CHI2_SIGNAL_KIN_FIT][channel]->Fill(*Chi2SignalKinFit);
     histograms1D[HistogramType::DELTA_T_FIT][channel]->Fill(DeltaTFit);
@@ -324,6 +369,7 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
     histograms1D[HistogramType::R_CHARGED][channel]->Fill(R_charged);
     histograms1D[HistogramType::R_NEUTRAL][channel]->Fill(R_neutral);
     histograms1D[HistogramType::Q_MISS][channel]->Fill(*Qmiss);
+    histograms1D[HistogramType::ANGLE_BETWEEN_CHARGED_TRACKS][channel]->Fill(angleBetweenChargedPionsCM());
 
     if (*mctruth == chosenMctruthComparison)
     {
@@ -343,10 +389,12 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
         histogramsComparison[HistogramType::CHARGED_INV_MASS][1]->Fill(Kchrec[5]);
     }
 
-    histograms2D[HistogramType2D::DELTA_T_FIT_VS_NEUTRAL_FOUR_GAMMA_INV_MASS][channel]->Fill(DeltaTFit, Knerec[5]);
+    histograms2D[HistogramType2D::DELTA_T_FIT_VS_NEUTRAL_FOUR_GAMMA_INV_MASS][channel]->Fill(DeltaTFit, *minv4gam);
     histograms2D[HistogramType2D::ENERGY_SIX_GAMMA_VS_ENERGY_FOUR_GAMMA][channel]->Fill(Knerec[3], KnerecSix[3]);
     histograms2D[HistogramType2D::NEUTRAL_SIX_GAMMA_INV_MASS_VS_R_NEUTRAL][channel]->Fill(R_neutral, KnerecSix[5]);
-    histograms2D[HistogramType2D::NEUTRAL_FOUR_GAMMA_INV_MASS_VS_R_NEUTRAL][channel]->Fill(R_neutral, Knerec[5]);
+    histograms2D[HistogramType2D::NEUTRAL_FOUR_GAMMA_INV_MASS_VS_R_NEUTRAL][channel]->Fill(R_neutral, *minv4gam);
+    histograms2D[HistogramType2D::PI01_FIT_VS_PI02_FIT][channel]->Fill(pi01Fit[5], pi02Fit[5]);
+    histograms2D[HistogramType2D::TRK1_DT_VS_TRK2_DT][channel]->Fill(trk1DT[0] - trk2DT[1], trk1DT[1] - trk2DT[0]);
   }
 
   std::cout << "[+] Event loop finished. Writing histograms to files..." << std::endl;
@@ -364,7 +412,7 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
       if (channName_str == "Data" || channName_str == "MC sum")
         continue;
 
-      histograms1D[histType][channName_str]->Scale(corr_factors_br.BRcorrectionFactors[channName_str] / 3.); // Normalizacja do 1/3, aby uwzględnić trzy kanały
+      histograms1D[histType][channName_str]->Scale(corr_factors_br.BRcorrectionFactors[channName_str] * luminosityCorrFactor); // Normalizacja do 1/3, aby uwzględnić trzy kanały
       hSum->Add(histograms1D[histType][channName_str]);
     }
 
@@ -386,7 +434,7 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
       if (channName_str == "Data" || channName_str == "MC sum")
         continue;
 
-      histograms2D[histType2D][channName_str]->Scale(corr_factors_br.BRcorrectionFactors[channName_str] / 3.); // Normalizacja do 1/3, aby uwzględnić trzy kanały
+      histograms2D[histType2D][channName_str]->Scale(corr_factors_br.BRcorrectionFactors[channName_str] * luminosityCorrFactor); // Normalizacja do 1/3, aby uwzględnić trzy kanały
       hSum2D->Add(histograms2D[histType2D][channName_str]);
     }
 
@@ -396,6 +444,25 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
 
   // ─── Rysowanie histogramów i zapisywanie do plików ─────────────────────────────
 
+  // Opened root file to store results
+  TString outputFileName = "results/control_sample_corr_factors/control_sample_corr_factors.root";
+  TFile *outputFilePtr;
+
+  if (gSystem->AccessPathName(outputFileName))
+  {
+    outputFilePtr = new TFile(outputFileName, "RECREATE");
+  }
+  else
+  {
+    outputFilePtr = new TFile(outputFileName, "UPDATE");
+  }
+
+  outputFilePtr->cd();
+  outputFilePtr->mkdir("semileptonic");
+  outputFilePtr->cd("semileptonic");
+
+  outputFilePtr->mkdir("semileptonic/histograms1D");
+  outputFilePtr->cd("semileptonic/histograms1D");
   for (const auto &histType : AllHistogramTypes)
   {
     const auto &config = HistoRegistry.at(histType);
@@ -453,10 +520,13 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
 
     legend->Draw();
     c->SaveAs((img_path + config.namePrefix + "canvas.svg").c_str());
+    c->Write("", TObject::kOverwrite);
 
     legend->Clear();
   }
 
+  outputFilePtr->mkdir("semileptonic/histograms2D");
+  outputFilePtr->cd("semileptonic/histograms2D");
   // Drawing 2D histograms
   for (const auto &histType2D : AllHistogramTypes2D)
   {
@@ -471,9 +541,12 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
       histograms2D[histType2D][channName_str]->SetLineColor(KLOE::channColor.at(channName_str));
       histograms2D[histType2D][channName_str]->Draw("COLZ");
       c2D->SaveAs((img_path + config.namePrefix + channName_str + "_canvas.svg").c_str());
+      c2D->Write("", TObject::kOverwrite);
     }
   }
 
+  outputFilePtr->mkdir("semileptonic/histogramsComparison");
+  outputFilePtr->cd("semileptonic/histogramsComparison");
   // Drawing comparisons
   for (const auto &histType : HistogramTypesComparison)
   {
@@ -504,6 +577,8 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
 
     legendComp->Draw();
     cComp->SaveAs((img_path + config.namePrefix + "comparison_canvas.svg").c_str());
+    cComp->Write("", TObject::kOverwrite); // Zapisz canvas do pliku root
+
     legendComp->Clear();
   }
 
@@ -555,10 +630,14 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
     }
   }
 
+  outputFilePtr->mkdir("semileptonic/correction_factors");
+  outputFilePtr->cd("semileptonic/correction_factors");
+
   TCanvas *cCorr = new TCanvas("cCorr", "Correction Factors Canvas", 800, 600);
   corrFactors->SetLineColor(KLOE::channColor.at("Data"));
   corrFactors->Draw("PE1");
   cCorr->SaveAs((img_path + "correction_factors.svg").c_str());
+  cCorr->Write("", TObject::kOverwrite);
 
   TCanvas *cDataSubt = new TCanvas("cDataSubt", "Data - MC sum Canvas", 800, 600);
   
@@ -569,11 +648,15 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
   histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["Semileptonic"]->Draw("HIST SAME");
 
   cDataSubt->SaveAs((img_path + "data_minus_mc_sum.svg").c_str());
+  cDataSubt->Write("", TObject::kOverwrite);
 
   // --- Creation of TRatioPlot for the ratio of Data to MC sum
   TCanvas *cRatio = new TCanvas("cRatio", "Data/MC Ratio Canvas", 800, 1000);
   cRatio->SetBottomMargin(0.2); // Adjust bottom margin for ratio plot
   cRatio->SetLeftMargin(0.15);  // Adjust left margin for ratio plot
+
+  outputFilePtr->mkdir("semileptonic/data_mc_ratio");
+  outputFilePtr->cd("semileptonic/data_mc_ratio");
   
   for (auto const &histType : RatioPlots)
   {
@@ -638,9 +721,14 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
     cRatio->Modified();
     cRatio->Update();
     cRatio->SaveAs((img_path + HistoRegistry.at(histType).namePrefix + "data_mc_ratio.svg").c_str());
+    cRatio->Write("", TObject::kOverwrite);
 
     delete ratioPlot;
   }
+
+  outputFilePtr->cd();
+  outputFilePtr->Write();
+  outputFilePtr->Close();
 
   return 0;
 }

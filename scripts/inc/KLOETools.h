@@ -17,11 +17,14 @@
 #include <TH1F.h>
 #include <TH2F.h>
 #include <TProfile.h>
+#include <TFile.h>
 #include <TF1.h>
 #include <TF2.h>
 #include <TEllipse.h>
 #include <TMath.h>
 #include <TFitResult.h>
+#include <TObject.h>
+#include <TChainElement.h>
 
 #include "const.h"
 
@@ -42,7 +45,7 @@ namespace KloeTools
       glob_t glob_result;
       
       // Definicja 1 MB w bajtach
-      const long long MIN_SIZE_BYTES = 1024 * 1024;
+      const long long MIN_SIZE_BYTES = 0.0;
 
       if (glob(pattern.c_str(), GLOB_TILDE, NULL, &glob_result) == 0) {
           for (size_t i = 0; i < glob_result.gl_pathc; ++i) {
@@ -53,7 +56,19 @@ namespace KloeTools
               if (stat(filePath.c_str(), &file_status) == 0) {
                   // file_status.st_size przechowuje rozmiar w bajtach
                   if (file_status.st_size >= MIN_SIZE_BYTES) {
-                      files.push_back(filePath);
+                    TFile *testFile = TFile::Open(filePath.c_str(), "READ");
+                    if (!testFile || testFile->IsZombie()) {
+                      std::cout << "[-] Pominięto plik zombie: " << filePath << std::endl;
+                      if (testFile) {
+                        testFile->Close();
+                        delete testFile;
+                      }
+                      continue;
+                    }
+
+                    testFile->Close();
+                    delete testFile;
+                    files.push_back(filePath);
                   } else {
                       std::cout << "[-] Pominięto plik (za mały rozmiar: " 
                                 << (file_status.st_size / 1024.0) << " KB): " << filePath << std::endl;
@@ -156,12 +171,45 @@ namespace KloeTools
       }
   }
 
+  int countFiles(TChain *chain, bool isMC)
+  {
+    if (!chain)
+    {
+      std::cerr << "[-] BŁĄD: Przekazano pusty wskaźnik TChain do countFiles!" << std::endl;
+      return 0;
+    }
+
+    TObjArray *fileList = chain->GetListOfFiles();
+
+    int patternCount = 0;
+    for (int i = 0; i < fileList->GetEntries(); ++i) {
+        TChainElement *element = (TChainElement*)fileList->At(i);
+        TString fileName = element->GetTitle();
+        
+        // Sprawdzamy, czy nazwa zawiera "mk0" LUB "dk0"
+        if (isMC) 
+        {
+          if (fileName.Contains("mk0")) 
+            patternCount++;
+
+        }
+        else 
+        {
+          if (fileName.Contains("dk0")) 
+            patternCount++;
+        }
+    }
+
+    std::cout << "[+] Liczba plików w TChain: " << patternCount << std::endl;
+    return patternCount;
+  }
+
   bool PassesGlobalCuts(
       const TTreeReaderArray<Double_t> &KchrecFit, const TTreeReaderArray<Double_t> &KnerecFit,
       const TTreeReaderArray<Double_t> &Knerec, const TTreeReaderArray<Double_t> &KchrecClosest,
       const TTreeReaderArray<Double_t> &trk1Fit, const TTreeReaderArray<Double_t> &trk2Fit,
       double Bx, double By, double Bz, double minv4gam, double KnerecSix_5,
-      std::function<bool(double, double)> ellipse_cut)
+      std::function<bool(double, double)> ellipse_cut, TString hypothesis, int step)
   {
     // 1. Definicja odległości
     double distNeutralCharged[3] = {KchrecFit[6] - KnerecFit[6], KchrecFit[7] - KnerecFit[7], KchrecFit[8] - KnerecFit[8]};
@@ -182,11 +230,16 @@ namespace KloeTools
     bool fiducialVolume = (distNeutralCharged[0] * distNeutralCharged[0] + distNeutralCharged[1] * distNeutralCharged[1] < 4.2025) && (std::abs(distNeutralCharged[2]) < 2.45);
     bool fiducialVolumeClose = radius00 < 1.5 && radiuspm < 2.0 && zdist00 < 1.5 && zdistpm < 1.5;
 
-    // // 4. Szybki test elipsy i bliskiego FV
-    if (fiducialVolumeClose && rho_total <= 1.5)
-      return false;
-    // if (!ellipse_cut(minv4gam - 497.611, KnerecSix_5 - 497.611))
-    //   return false; // Wykorzystanie stałej masy K0
+
+    if (hypothesis != "THREE_PI0" && hypothesis != "DOUBLE_PI") 
+      if (!ellipse_cut(minv4gam - 497.611, KnerecSix_5 - 497.611))
+        if (step >= 1)
+          return false; // Wykorzystanie stałej masy K0
+
+    if (hypothesis != "DOUBLE_PI") 
+      if (fiducialVolumeClose && rho_total <= 1.5)
+        if (step >= 2)
+        return false;
 
     // 5. Test kątowy (tylko jeśli wpadliśmy w fiducialVolume)
     if (fiducialVolume)
@@ -197,7 +250,8 @@ namespace KloeTools
 
       if (std::abs(std::cos(trk1VecFit.Angle(KchrecVec))) >= 0.8 &&
           std::abs(std::cos(trk2VecFit.Angle(KchrecVec))) >= 0.8)
-        return false;
+        if (step >= 3)
+          return false;
     }
 
     return true; // Zdarzenie przeszło pomyślnie!
@@ -387,7 +441,7 @@ namespace KloeTools
       while (reader.Next())
       {
         bool global_cut = KloeTools::PassesGlobalCuts(KchrecFit, KnerecFit, Knerec, KchrecClosest, trk1Fit, trk2Fit,
-                                                      *Bx, *By, *Bz, *minv4gam, KnerecSix[5], ellipse_cut);
+                                                      *Bx, *By, *Bz, *minv4gam, KnerecSix[5], ellipse_cut, "REGENERATION", 5);
         if (!global_cut)
           continue;
 

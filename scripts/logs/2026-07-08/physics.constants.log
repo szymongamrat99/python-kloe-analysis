@@ -1026,3 +1026,383 @@
 
 
 
+[2026-07-08 08:27:08] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:27:08] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:27:08] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:27:08] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:27:08] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:27:08] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:27:08] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:27:08] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:27:08] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:27:08] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:27:08] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:27:08] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:27:11] Info:  - End of analysis
+
+
+
+[2026-07-08 08:27:40] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:27:40] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:27:40] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:27:40] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:27:40] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:27:40] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:27:40] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:27:40] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:27:40] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:27:40] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:27:40] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:27:40] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:27:43] Info:  - End of analysis
+
+
+
+[2026-07-08 08:29:29] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:29:29] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:29:29] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:29:29] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:29:29] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:29:29] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:29:29] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:29:29] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:29:29] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:29:29] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:29:29] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:29:29] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:29:31] Info:  - End of analysis
+
+
+
+[2026-07-08 08:36:52] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:36:52] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:36:52] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:36:52] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:36:52] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:36:52] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:36:52] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:36:52] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:36:52] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:36:52] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:36:52] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:36:52] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:36:56] Info:  - End of analysis
+
+
+
+[2026-07-08 08:38:39] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:38:39] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:38:39] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:38:39] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:38:39] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:38:39] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:38:39] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:38:39] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:38:39] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:38:39] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:38:39] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:38:39] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:38:42] Info:  - End of analysis
+
+
+
+[2026-07-08 08:39:42] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:39:42] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:39:42] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:39:42] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:39:42] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:39:42] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:39:42] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:39:42] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:39:42] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:39:42] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:39:42] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:39:42] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:40:17] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:40:17] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:40:17] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:40:17] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:40:17] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:40:17] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:40:17] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:40:17] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:40:17] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:40:17] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:40:17] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:40:17] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:40:21] Info:  - End of analysis
+
+
+
+[2026-07-08 08:41:08] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:41:08] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:41:08] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:41:08] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:41:08] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:41:08] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:41:08] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:41:08] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:41:08] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:41:08] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:41:08] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:41:08] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:41:11] Info:  - End of analysis
+
+
+
+[2026-07-08 08:42:00] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:42:00] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:42:00] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:42:00] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:42:00] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:42:00] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:42:00] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:42:00] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:42:00] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:42:00] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:42:00] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:42:00] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:42:02] Info:  - End of analysis
+
+
+
+[2026-07-08 08:42:50] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:42:50] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:42:50] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:42:50] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:42:50] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:42:50] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:42:50] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:42:50] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:42:50] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:42:50] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:42:50] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:42:50] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:42:53] Info:  - End of analysis
+
+
+
+[2026-07-08 08:43:33] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:43:33] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:43:33] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:43:33] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:43:33] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:43:33] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:43:33] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:43:33] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:43:33] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:43:33] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:43:33] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:43:33] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:43:35] Info:  - End of analysis
+
+
+
+[2026-07-08 08:43:52] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:43:52] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:43:52] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:43:52] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:43:52] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:43:52] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:43:52] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:43:52] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:43:52] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:43:52] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:43:52] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:43:52] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:43:54] Info:  - End of analysis
+
+
+
+[2026-07-08 08:45:09] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:45:09] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:45:09] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:45:09] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:45:09] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:45:09] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:45:09] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:45:09] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:45:09] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:45:09] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:45:09] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:45:09] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:45:12] Info:  - End of analysis
+
+
+
+[2026-07-08 08:45:34] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:45:34] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:45:34] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:45:34] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:45:34] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:45:34] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:45:34] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:45:34] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:45:34] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:45:34] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:45:34] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:45:34] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:45:36] Info:  - End of analysis
+
+
+
+[2026-07-08 08:45:48] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:45:48] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:45:48] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:45:48] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:45:48] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:45:48] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:45:48] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:45:48] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:45:48] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:45:48] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:45:48] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:45:48] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:45:50] Info:  - End of analysis
+
+
+
+[2026-07-08 08:47:15] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:47:15] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:47:15] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:47:15] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:47:15] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:47:15] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:47:15] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:47:15] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:47:15] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:47:15] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:47:15] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:47:15] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:47:17] Info:  - End of analysis
+
+
+
+[2026-07-08 08:48:16] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:48:16] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:48:16] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:48:16] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:48:16] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:48:16] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:48:16] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:48:16] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:48:16] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:48:16] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:48:16] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:48:16] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:48:18] Info:  - End of analysis
+
+
+
+[2026-07-08 08:49:04] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:49:04] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:49:04] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:49:04] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:49:04] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:49:04] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:49:04] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:49:04] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:49:04] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:49:04] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:49:04] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:49:04] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:49:06] Info:  - End of analysis
+
+
+
+[2026-07-08 08:51:46] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:51:46] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:51:46] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:51:46] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:51:46] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:51:46] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:51:46] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:51:46] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:51:46] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:51:46] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:51:46] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:51:46] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:51:49] Info:  - End of analysis
+
+
+
+[2026-07-08 08:55:06] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:55:06] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:55:06] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:55:06] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:55:06] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:55:06] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:55:06] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:55:06] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:55:06] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:55:06] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:55:06] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:55:06] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:55:09] Info:  - End of analysis
+
+
+
+[2026-07-08 08:55:51] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:55:51] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:55:51] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:55:51] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:55:51] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:55:51] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:55:51] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:55:51] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:55:51] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:55:51] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:55:51] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:55:51] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:55:51] Info:  - End of analysis
+
+
+
+[2026-07-08 08:56:45] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:56:45] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:56:45] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:56:45] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:56:45] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:56:45] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:56:45] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:56:45] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:56:45] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:56:45] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:56:45] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:56:45] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:56:45] Info:  - End of analysis
+
+
+
+[2026-07-08 08:57:04] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:57:04] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:57:04] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:57:04] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:57:04] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:57:04] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:57:04] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:57:04] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:57:04] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:57:04] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:57:04] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:57:04] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:57:16] Info:  - End of analysis
+
+
+
+[2026-07-08 08:59:23] Info: Variables initialized - Set constant K0 MASS to value 497.611 based on PDG for particle S011M/2025.
+[2026-07-08 08:59:23] Info: Variables initialized - Set constant K(L)0 MEAN LIFE to value 51.1573 based on PDG for particle S013T/2025.
+[2026-07-08 08:59:23] Info: Variables initialized - Set constant Delta(m) to value 5.29279 based on PDG for particle S013D/2025.
+[2026-07-08 08:59:23] Info: Variables initialized - Set constant Delta(m) to value 5.2889 based on PDG for particle S013D/2025.
+[2026-07-08 08:59:23] Info: Variables initialized - Set constant |epsilon| = (2|eta(+-)| + |eta(00)|)/3 to value 0.0022279 based on PDG for particle S013EP/2025.
+[2026-07-08 08:59:23] Info: Variables initialized - Set constant Re(epsilon'/epsilon) = (1-|eta(00)/eta(+-)|)/3 to value 0.00166435 based on PDG for particle S013EPS/2025.
+[2026-07-08 08:59:23] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -3.5421e-05 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:59:23] Info: Variables initialized - Set constant Im(epsilon'/epsilon) = -(phi(00) - phi(+-))/3 to value -0.0019809 based on PDG for particle S013EPI/2025.
+[2026-07-08 08:59:23] Info: Variables initialized - Set constant phi(+-) to value 0.757397 based on PDG for particle S013F+-/2025.
+[2026-07-08 08:59:23] Info: Variables initialized - Set constant phi(00) to value 0.76334 based on PDG for particle S013FOO/2025.
+[2026-07-08 08:59:23] Info: Variables initialized - Set constant tau_s to value 0.0895638 based on PDG for particle S012T/2025.
+[2026-07-08 08:59:23] Info: Variables initialized - Set constant tau_s to value 0.0895433 based on PDG for particle S012T/2025.
+[2026-07-08 08:59:26] Info:  - End of analysis
+
+
+
