@@ -734,7 +734,7 @@ Info in <TUnixSystem::ACLiC>: creating shared library /data/ssd/gamrat/python-kl
 [+] Liczba plików w TChain: 421
 [+] Number of MC files: 293
 [+] Number of Data files: 421
-[+] Luminosity correction factor: 1.43686
+[+] Luminosity correction factor: 1.35895
 [+] Initial events (mcflag==1 && (mctruth == -1 || mctruth == 0 || mctruth == 4)): 86630526
 [+] Events after removing errors (mcflag==1 && (mctruth == 0 || mctruth == 4)): 44125551
 [+] Events after selection (mcflag==1 && (mctruth == 4)): 36038486

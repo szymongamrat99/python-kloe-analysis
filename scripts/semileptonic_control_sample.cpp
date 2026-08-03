@@ -43,6 +43,8 @@ enum class HistogramType
   CHI2_SIGNAL_KIN_FIT,
   DELTA_T_FIT,
   DELTA_T_TRILATERATION,
+  TIME_CHARGED_TRILATERATION,
+  TIME_NEUTRAL_TRILATERATION,
   BEST_ERROR_SIX_GAMMA,
   R_CHARGED,
   R_NEUTRAL,
@@ -71,6 +73,8 @@ const std::vector<HistogramType> AllHistogramTypes = {
     HistogramType::CHI2_SIGNAL_KIN_FIT,
     HistogramType::DELTA_T_FIT,
     HistogramType::DELTA_T_TRILATERATION,
+    HistogramType::TIME_CHARGED_TRILATERATION,
+    HistogramType::TIME_NEUTRAL_TRILATERATION,
     HistogramType::BEST_ERROR_SIX_GAMMA,
     HistogramType::R_CHARGED,
     HistogramType::R_NEUTRAL,
@@ -140,6 +144,10 @@ const std::map<HistogramType, HistoConfig> HistoRegistry = {
      {"h_deltaTFit_", "Time difference t_{ch} - t_{ne};#Deltat [#tau_{S}];Counts", 467, -350.0, 350.0}},
     {HistogramType::DELTA_T_TRILATERATION,
      {"h_deltaTTrilateration_", "Time difference t_{ch} - t_{ne};#Deltat [#tau_{S}];Counts", 467, -350.0, 350.0}},
+    {HistogramType::TIME_CHARGED_TRILATERATION,
+     {"h_timeChargedTrilateration_", "Proper lifetime of K#rightarrow#pi^{+}#pi^{-};t_{ch} [#tau_{S}];Counts", 100, 0.0, 300.0}},
+    {HistogramType::TIME_NEUTRAL_TRILATERATION,
+     {"h_timeNeutralTrilateration_", "Proper lifetime of K#rightarrow#pi^{0}#pi^{0};t_{ne} [#tau_{S}];Counts", 100, 0.0, 300.0}},
     {HistogramType::BEST_ERROR_SIX_GAMMA,
      {"h_bestErrorSixGamma_", "Best Error of Six Gamma Fit;#sigma_{6#gamma} [cm];Counts", 100, 0.0, 3000.0}},
     {HistogramType::ENERGY_SIX_GAMMA,
@@ -324,7 +332,7 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
 
   int mcFilesCount = KloeTools::countFiles(chain, true);
   int dataFilesCount = KloeTools::countFiles(chain, false);
-  double luminosityCorrFactor = (double)dataFilesCount / (double)mcFilesCount;
+  double luminosityCorrFactor = 0.977572639;
 
   std::cout << "[+] Number of MC files: " << mcFilesCount << std::endl;
   std::cout << "[+] Number of Data files: " << dataFilesCount << std::endl;
@@ -383,6 +391,8 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
     histograms1D[HistogramType::R_NEUTRAL][channel]->Fill(R_neutral);
     histograms1D[HistogramType::Q_MISS][channel]->Fill(*Qmiss);
     histograms1D[HistogramType::ANGLE_BETWEEN_CHARGED_TRACKS][channel]->Fill(angleBetweenChargedPionsCM());
+    histograms1D[HistogramType::TIME_CHARGED_TRILATERATION][channel]->Fill(*time_ch_CM_trikin_fit);
+    histograms1D[HistogramType::TIME_NEUTRAL_TRILATERATION][channel]->Fill(*time_ne_CM_trikin_fit);
 
     if (*mctruth == chosenMctruthComparison)
     {
@@ -642,6 +652,17 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
   TH1 *corrFactorsDT = (TH1 *)dataWithoutBackgroundDT->Clone("correction_factors_dt");
   corrFactorsDT->Divide(dataWithoutBackgroundDT, histograms1D[HistogramType::DELTA_T_TRILATERATION]["Semileptonic"]);
 
+  // The same for neutral time
+  histograms1D[HistogramType::TIME_NEUTRAL_TRILATERATION]["MC sum"]->Sumw2();
+  histograms1D[HistogramType::TIME_NEUTRAL_TRILATERATION]["Data"]->Sumw2();
+  TH1 *dataWithoutBackgroundNeutralTime = (TH1*)histograms1D[HistogramType::TIME_NEUTRAL_TRILATERATION]["Data"]->Clone("data_without_background_neutral_time");
+  TH1 *mcSumWithoutSemiNeutralTime = (TH1*)histograms1D[HistogramType::TIME_NEUTRAL_TRILATERATION]["MC sum"]->Clone("mc_sum_without_semileptonic_neutral_time");
+
+  mcSumWithoutSemiNeutralTime->Add(histograms1D[HistogramType::TIME_NEUTRAL_TRILATERATION]["Semileptonic"], -1.0);
+  dataWithoutBackgroundNeutralTime->Add(mcSumWithoutSemiNeutralTime, -1.0);
+  TH1 *corrFactorsNeutralTime = (TH1 *)dataWithoutBackgroundNeutralTime->Clone("correction_factors_neutral_time");
+  corrFactorsNeutralTime->Divide(dataWithoutBackgroundNeutralTime, histograms1D[HistogramType::TIME_NEUTRAL_TRILATERATION]["Semileptonic"]);
+
   if (outputFilePtr) outputFilePtr->mkdir("semileptonic/correction_factors");
   if (outputFilePtr) outputFilePtr->cd("semileptonic/correction_factors");
 
@@ -682,6 +703,25 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
 
   cDataSubtDT->SaveAs((img_path + "data_minus_mc_sum_dt.svg").c_str());
   if (outputFilePtr) cDataSubtDT->Write("", TObject::kOverwrite);
+
+  TCanvas *cCorrNeutralTime = new TCanvas("cCorrNeutralTime", "Correction Factors Neutral Time Canvas", 800, 600);
+  corrFactorsNeutralTime->SetLineColor(KLOE::channColor.at("Data"));
+  corrFactorsNeutralTime->GetYaxis()->SetRangeUser(0, corrFactorsNeutralTime->GetMaximum() * 1.2);
+  corrFactorsNeutralTime->GetYaxis()->SetTitle("Weight [-]");
+  corrFactorsNeutralTime->Draw("PE1");
+  cCorrNeutralTime->SaveAs((img_path + "correction_factors_neutral_time.svg").c_str());
+  if (outputFilePtr) cCorrNeutralTime->Write("", TObject::kOverwrite);
+
+  TCanvas *cDataSubtNeutralTime = new TCanvas("cDataSubtNeutralTime", "Data - MC sum Neutral Time Canvas", 800, 600);
+  cDataSubtNeutralTime->cd();
+  dataWithoutBackgroundNeutralTime->SetLineColor(KLOE::channColor.at("Data"));
+  dataWithoutBackgroundNeutralTime->Draw("PE1");
+
+  histograms1D[HistogramType::TIME_NEUTRAL_TRILATERATION]["Semileptonic"]->SetLineColor(KLOE::channColor.at("Semileptonic"));
+  histograms1D[HistogramType::TIME_NEUTRAL_TRILATERATION]["Semileptonic"]->Draw("HIST SAME");
+
+  cDataSubtNeutralTime->SaveAs((img_path + "data_minus_mc_sum_neutral_time.svg").c_str());
+  if (outputFilePtr) cDataSubtNeutralTime->Write("", TObject::kOverwrite);
 
   // --- Creation of TRatioPlot for the ratio of Data to MC sum
   TCanvas *cRatio = new TCanvas("cRatio", "Data/MC Ratio Canvas", 800, 1000);

@@ -45,6 +45,8 @@ enum class HistogramType
   CHI2_SIGNAL_KIN_FIT,
   DELTA_T_FIT,
   DELTA_T_TRILATERATION,
+  TIME_CHARGED_TRILATERATION,
+  TIME_NEUTRAL_TRILATERATION,
   BEST_ERROR_SIX_GAMMA,
   R_CHARGED,
   R_NEUTRAL,
@@ -73,6 +75,8 @@ const std::vector<HistogramType> AllHistogramTypes = {
     HistogramType::CHI2_SIGNAL_KIN_FIT,
     HistogramType::DELTA_T_FIT,
     HistogramType::DELTA_T_TRILATERATION,
+    HistogramType::TIME_CHARGED_TRILATERATION,
+    HistogramType::TIME_NEUTRAL_TRILATERATION,
     HistogramType::BEST_ERROR_SIX_GAMMA,
     HistogramType::R_CHARGED,
     HistogramType::R_NEUTRAL
@@ -158,6 +162,10 @@ const std::map<HistogramType, HistoConfig> HistoRegistry = {
      {"h_deltaTFit_", "Time difference t_{ch} - t_{ne};#Deltat [#tau_{S}];Counts", 467, -350.0, 350.0}},
     {HistogramType::DELTA_T_TRILATERATION,
      {"h_deltaTTrilateration_", "Time difference t_{ch} - t_{ne};#Deltat [#tau_{S}];Counts", 467, -350.0, 350.0}},
+    {HistogramType::TIME_CHARGED_TRILATERATION,
+     {"h_timeChargedTrilateration_", "Proper lifetime of K_{S}#rightarrow#pi^{+}#pi^{-};t_{ch} [#tau_{S}];Counts", 100, 0.0, 300.0}},
+    {HistogramType::TIME_NEUTRAL_TRILATERATION,
+     {"h_timeNeutralTrilateration_", "Proper lifetime of K_{L}#rightarrow#pi^{0}#pi^{0};t_{ne} [#tau_{S}];Counts", 100, 0.0, 300.0}},
     {HistogramType::BEST_ERROR_SIX_GAMMA,
      {"h_bestErrorSixGamma_", "Best Error of Six Gamma Fit;#sigma_{6#gamma} [cm^{2}];Counts", 100, 0.0, 3000.0}},
     {HistogramType::ENERGY_SIX_GAMMA,
@@ -332,7 +340,7 @@ int three_pi0_control_sample(const std::string &host, const std::string &hypothe
 
   int mcFilesCount = KloeTools::countFiles(chain, true);
   int dataFilesCount = KloeTools::countFiles(chain, false);
-  double luminosityCorrFactor = (double)dataFilesCount / (double)mcFilesCount;
+  double luminosityCorrFactor = 1.358951726;//(double)dataFilesCount / (double)mcFilesCount;
 
   int threeInitialEvents = chain->GetEntries("mcflag==1 && (mctruth == -1 || mctruth == 0 || mctruth == 4)");
   int threeEventsAfterErrors = chain->GetEntries("mcflag==1 && (mctruth == 0 || mctruth == 4)");
@@ -423,6 +431,8 @@ int three_pi0_control_sample(const std::string &host, const std::string &hypothe
     histograms1D[HistogramType::ENERGY_FOUR_GAMMA][channel]->Fill(Knerec[3]);
     histograms1D[HistogramType::R_CHARGED][channel]->Fill(R_charged);
     histograms1D[HistogramType::R_NEUTRAL][channel]->Fill(R_neutral);
+    histograms1D[HistogramType::TIME_CHARGED_TRILATERATION][channel]->Fill(*time_ch_CM_trikin_fit);
+    histograms1D[HistogramType::TIME_NEUTRAL_TRILATERATION][channel]->Fill(*time_ne_CM_trikin_fit);
 
     if (*mctruth == chosenMctruthComparison)
     {
@@ -787,6 +797,17 @@ int three_pi0_control_sample(const std::string &host, const std::string &hypothe
   TH1 *corrFactorsDT = (TH1 *)dataWithoutBackgroundDT->Clone("correction_factors_dt");
   corrFactorsDT->Divide(dataWithoutBackgroundDT, histograms1D[HistogramType::DELTA_T_TRILATERATION]["3pi0"]);
 
+  // The same for charged time
+  histograms1D[HistogramType::TIME_CHARGED_TRILATERATION]["MC sum"]->Sumw2();
+  histograms1D[HistogramType::TIME_CHARGED_TRILATERATION]["Data"]->Sumw2();
+  TH1 *dataWithoutBackgroundChargedTime = (TH1*)histograms1D[HistogramType::TIME_CHARGED_TRILATERATION]["Data"]->Clone("data_without_background_charged_time");
+  TH1 *mcSumWithoutThreeChargedTime = (TH1*)histograms1D[HistogramType::TIME_CHARGED_TRILATERATION]["MC sum"]->Clone("mc_sum_without_three_charged_time");
+
+  mcSumWithoutThreeChargedTime->Add(histograms1D[HistogramType::TIME_CHARGED_TRILATERATION]["3pi0"], -1.0);
+  dataWithoutBackgroundChargedTime->Add(mcSumWithoutThreeChargedTime, -1.0);
+  TH1 *corrFactorsChargedTime = (TH1 *)dataWithoutBackgroundChargedTime->Clone("correction_factors_charged_time");
+  corrFactorsChargedTime->Divide(dataWithoutBackgroundChargedTime, histograms1D[HistogramType::TIME_CHARGED_TRILATERATION]["3pi0"]);
+
   if (outputFilePtr) outputFilePtr->mkdir("three_pi0/correction_factors");
   if (outputFilePtr) outputFilePtr->cd("three_pi0/correction_factors");
 
@@ -829,6 +850,25 @@ int three_pi0_control_sample(const std::string &host, const std::string &hypothe
 
   cDataSubtDT->SaveAs((img_path + "data_minus_mc_sum_dt.svg").c_str());
   if (outputFilePtr) cDataSubtDT->Write("", TObject::kOverwrite);
+
+  TCanvas *cCorrChargedTime = new TCanvas("cCorrChargedTime", "Correction Factors Delta T Canvas", 800, 600);
+  corrFactorsChargedTime->SetLineColor(KLOE::channColor.at("Data"));
+  corrFactorsChargedTime->GetYaxis()->SetRangeUser(0, corrFactorsChargedTime->GetMaximum() * 1.2);
+  corrFactorsChargedTime->GetYaxis()->SetTitle("Weight [-]");
+  corrFactorsChargedTime->Draw("PE1");
+  cCorrChargedTime->SaveAs((img_path + "correction_factors_charged_time.svg").c_str());
+  if (outputFilePtr) cCorrChargedTime->Write("", TObject::kOverwrite);
+
+  TCanvas *cDataSubtChargedTime = new TCanvas("cDataSubtChargedTime", "Data - MC sum Charged Time Canvas", 800, 600);
+  cDataSubtChargedTime->cd();
+  dataWithoutBackgroundChargedTime->SetLineColor(KLOE::channColor.at("Data"));
+  dataWithoutBackgroundChargedTime->Draw("PE1");
+
+  histograms1D[HistogramType::TIME_CHARGED_TRILATERATION]["3pi0"]->SetLineColor(KLOE::channColor.at("3pi0"));
+  histograms1D[HistogramType::TIME_CHARGED_TRILATERATION]["3pi0"]->Draw("HIST SAME");
+
+  cDataSubtChargedTime->SaveAs((img_path + "data_minus_mc_sum_charged_time.svg").c_str());
+  if (outputFilePtr) cDataSubtChargedTime->Write("", TObject::kOverwrite);
 
   // --- Creation of TRatioPlot for the ratio of Data to MC sum
   TCanvas *cRatio = new TCanvas("cRatio", "Data/MC Ratio Canvas", 800, 1000);

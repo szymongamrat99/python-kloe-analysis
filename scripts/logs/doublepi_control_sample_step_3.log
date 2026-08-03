@@ -9,6 +9,7 @@ Loaded LibRec.so. Project is finally consistent ;-)
 
 
 Processing doublepi_control_sample.cpp+("cnaf", "FOUR_PI", 450, 3, 0.0, true)...
+Info in <TUnixSystem::ACLiC>: creating shared library /data/ssd/gamrat/python-kloe-analysis/scripts/.root_build/doublepi_control_sample_cpp.so
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/cnaf/ALL_PHYS_FOUR_PI_NoSmearing/mk0_initial_analysis_all_phys_FOUR_PI_NoSmearing_1.root
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/cnaf/ALL_PHYS_FOUR_PI_NoSmearing/mk0_initial_analysis_all_phys_FOUR_PI_NoSmearing_10.root
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/cnaf/ALL_PHYS_FOUR_PI_NoSmearing/mk0_initial_analysis_all_phys_FOUR_PI_NoSmearing_100.root
@@ -808,7 +809,7 @@ Processing doublepi_control_sample.cpp+("cnaf", "FOUR_PI", 450, 3, 0.0, true)...
 [+] Liczba plików w TChain: 420
 [+] Number of MC files: 369
 [+] Number of Data files: 420
-[+] Luminosity correction factor: 1.13821
+[+] Luminosity correction factor: 1.07906
 [+] Initial events (mcflag==1 && (mctruth == -1 || mctruth == 0 || mctruth == 7)): 954018
 [+] Events after removing errors (mcflag==1 && (mctruth == 0 || mctruth == 7)): 329884
 [+] Events after selection (mcflag==1 && (mctruth == 7)): 245941
