@@ -22,6 +22,7 @@
 
 #include <TFitResult.h>
 #include <TFitResultPtr.h>
+#include <limits>
 
 #include <TLegend.h>
 
@@ -174,22 +175,26 @@ void regeneration_cross_section_correction_application(TString root_file_date)
     int n_regions = (int)CylBPCharged + (int)CylDCCharged + (int)SphBPCharged +
                 (int)CylBPNeutral + (int)CylDCNeutral + (int)SphBPNeutral;
 
-    if (current_channel == "Regeneration")
+    if (current_channel == "Regeneration" && n_regions >= 1)
     {
-      if (n_regions >= 1)
+      struct Candidate { TH2 *h; double var; };
+      std::vector<Candidate> candidates;
+      if (CylBPCharged || CylDCCharged) candidates.push_back({h_corr_matrices["cylindrical"], ev.rho_charged});
+      if (SphBPCharged)                 candidates.push_back({h_corr_matrices["spherical"],    ev.R_charged});
+      if (CylBPNeutral || CylDCNeutral) candidates.push_back({h_corr_matrices["cylindrical"], ev.rho_neutral});
+      if (SphBPNeutral)                 candidates.push_back({h_corr_matrices["spherical"],    ev.R_neutral});
+
+      double best_err = std::numeric_limits<double>::max();
+      double dt = t_ch - t_ne;
+
+      for (const auto &cand : candidates)
       {
-
-        if (CylBPCharged || CylDCCharged)
-          regeneration_weight = KloeTools::get_weight_2D(h_corr_matrices["cylindrical"], ev.rho_charged, t_ch - t_ne);
-
-        if (SphBPCharged)
-          regeneration_weight = KloeTools::get_weight_2D(h_corr_matrices["spherical"], ev.R_charged, t_ch - t_ne);
-
-        if (CylBPNeutral || CylDCNeutral)
-          regeneration_weight = KloeTools::get_weight_2D(h_corr_matrices["cylindrical"], ev.rho_neutral, t_ch - t_ne);
-
-        if (SphBPNeutral)
-          regeneration_weight = KloeTools::get_weight_2D(h_corr_matrices["spherical"], ev.R_neutral, t_ch - t_ne);
+        if (!cand.h) continue;
+        int bin2D = cand.h->FindBin(dt, cand.var);
+        double val = cand.h->GetBinContent(bin2D);
+        double err = cand.h->GetBinError(bin2D);
+        if (val <= 0.0 || val > 15.0) continue;
+        if (err < best_err) { best_err = err; regeneration_weight = val; }
       }
     }
 
@@ -199,7 +204,7 @@ void regeneration_cross_section_correction_application(TString root_file_date)
       h_dt[current_channel]->Fill(t_ch - t_ne, regeneration_weight);
     else if (current_channel == "Data")
       h_dt[current_channel]->Fill(t_ch - t_ne);
-    else if (current_channel != "Semileptonic" && current_channel != "3pi0")
+    else// if (current_channel != "Semileptonic" && current_channel != "3pi0")
     {
       h_dt[current_channel]->Fill(t_ch - t_ne);
       h_dt["MC sum"]->Fill(t_ch - t_ne);
@@ -217,6 +222,19 @@ void regeneration_cross_section_correction_application(TString root_file_date)
 
   double scaling_factor_lumi = 1.09;
   h_dt["MC sum"]->Scale(scaling_factor_lumi);
+  h_dt["Signal"]->Scale(scaling_factor_lumi);
+  h_dt["Regeneration"]->Scale(scaling_factor_lumi);
+  h_dt["Omega"]->Scale(scaling_factor_lumi);
+  h_dt["Other"]->Scale(scaling_factor_lumi);
+
+  std::cout << "Integral of Data: " << h_dt["Data"]->Integral(0, h_dt["Data"]->GetNbinsX() + 1) << std::endl;
+  std::cout << "Integral of MC sum: " << h_dt["MC sum"]->Integral(0, h_dt["MC sum"]->GetNbinsX() + 1) << std::endl;
+  std::cout << "Data/MC sum integral ratio: " << (h_dt["MC sum"]->Integral(0, h_dt["MC sum"]->GetNbinsX() + 1) > 0.0 ? h_dt["Data"]->Integral(0, h_dt["Data"]->GetNbinsX() + 1) / h_dt["MC sum"]->Integral(0, h_dt["MC sum"]->GetNbinsX() + 1) : 0.0) << std::endl;
+
+  std::cout << "Integral of Signal: " << h_dt["Signal"]->Integral(0, h_dt["Signal"]->GetNbinsX() + 1) << std::endl;
+  std::cout << "Integral of Regeneration: " << h_dt["Regeneration"]->Integral(0, h_dt["Regeneration"]->GetNbinsX() + 1) << std::endl;
+  std::cout << "Integral of Omega: " << h_dt["Omega"]->Integral(0, h_dt["Omega"]->GetNbinsX() + 1) << std::endl;
+  std::cout << "Integral of Other: " << h_dt["Other"]->Integral(0, h_dt["Other"]->GetNbinsX() + 1) << std::endl;
 
   // Zapis wyników do pliku ROOT
   TFile output_file("regeneration_cross_section_DC.root", "RECREATE");

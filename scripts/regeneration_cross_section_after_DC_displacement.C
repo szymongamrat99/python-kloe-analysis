@@ -148,10 +148,10 @@ void regeneration_cross_section_after_DC_displacement(TString root_file_date)
     double t_min = -300, t_max = 300, t_res = 1.5;
     int t_bins = floor((t_max - t_min) / t_res);
 
-    h_corr_rho_dt_charged[channel_name] = new TH2F(("h_corr_rho_dt_charged_" + channel_name).c_str(), ("Corrected Rho Charged vs dt " + channel_name + ";t_{ch} - t_{ne} [#tau_{S}];#rho_{charged} [cm]").c_str(), t_bins, t_min, t_max, 200, 0, 50);
-    h_corr_rho_dt_neutral[channel_name] = new TH2F(("h_corr_rho_dt_neutral_" + channel_name).c_str(), ("Corrected Rho Neutral vs dt " + channel_name + ";t_{ch} - t_{ne} [#tau_{S}];#rho_{neutral} [cm]").c_str(), t_bins, t_min, t_max, 50, 0, 50);
-    h_corr_R_dt_charged[channel_name] = new TH2F(("h_corr_R_dt_charged_" + channel_name).c_str(), ("Corrected R Charged vs dt " + channel_name + ";t_{ch} - t_{ne} [#tau_{S}];R_{charged} [cm]").c_str(), t_bins, t_min, t_max, 200, 0, 50);
-    h_corr_R_dt_neutral[channel_name] = new TH2F(("h_corr_R_dt_neutral_" + channel_name).c_str(), ("Corrected R Neutral vs dt " + channel_name + ";t_{ch} - t_{ne} [#tau_{S}];R_{neutral} [cm]").c_str(), t_bins, t_min, t_max, 50, 0, 50);
+    h_corr_rho_dt_charged[channel_name] = new TH2F(("h_corr_rho_dt_charged_" + channel_name).c_str(), ("Corrected Rho Charged vs dt " + channel_name + ";t_{ch} - t_{ne} [#tau_{S}];#rho_{charged} [cm]").c_str(), t_bins, t_min, t_max, 100, 0, 50);
+    h_corr_rho_dt_neutral[channel_name] = new TH2F(("h_corr_rho_dt_neutral_" + channel_name).c_str(), ("Corrected Rho Neutral vs dt " + channel_name + ";t_{ch} - t_{ne} [#tau_{S}];#rho_{neutral} [cm]").c_str(), t_bins, t_min, t_max, 100, 0, 50);
+    h_corr_R_dt_charged[channel_name] = new TH2F(("h_corr_R_dt_charged_" + channel_name).c_str(), ("Corrected R Charged vs dt " + channel_name + ";t_{ch} - t_{ne} [#tau_{S}];R_{charged} [cm]").c_str(), t_bins, t_min, t_max, 100, 0, 50);
+    h_corr_R_dt_neutral[channel_name] = new TH2F(("h_corr_R_dt_neutral_" + channel_name).c_str(), ("Corrected R Neutral vs dt " + channel_name + ";t_{ch} - t_{ne} [#tau_{S}];R_{neutral} [cm]").c_str(), t_bins, t_min, t_max, 100, 0, 50);
   }
   //
 
@@ -219,7 +219,7 @@ void regeneration_cross_section_after_DC_displacement(TString root_file_date)
     double signal_weight = 1.0;
 
     if (current_channel == "Signal")
-          signal_weight = 1.0; //interf.interf_function(t_ch_mc - t_ne_mc) / interf.double_exponential(t_ch_mc - t_ne_mc);
+          signal_weight = 1.0;//interf.interf_function(t_ch_mc - t_ne_mc) / interf.double_exponential(t_ch_mc - t_ne_mc);
 
     if (1)//t_ne < 7.0)
     {
@@ -285,7 +285,7 @@ void regeneration_cross_section_after_DC_displacement(TString root_file_date)
       {
         h_rho_charged_no_corr["MC sum"]->Fill(ev.rho_charged);
         h_R_charged_no_corr["MC sum"]->Fill(ev.R_charged);
-
+        
         h_corr_rho_dt_charged["MC sum"]->Fill(t_ch - t_ne, ev.rho_charged);
         h_corr_R_dt_charged["MC sum"]->Fill(t_ch - t_ne, ev.R_charged);
 
@@ -537,7 +537,7 @@ void regeneration_cross_section_after_DC_displacement(TString root_file_date)
   output_file.Close();
 
   double scaling_factor_lumi = 1.09;//data_entries / static_cast<double>(mc_entries);
-
+  
   h_rho_charged_no_corr["Data"]->Sumw2(); // Upewniamy się, że błędy są poprawnie przeliczone dla danych bez korekcji
   h_rho_charged_no_corr["MC sum"]->Sumw2(); // Upewniamy się, że błędy są poprawnie przeliczone dla sumy
   h_rho_charged_no_corr["Regeneration"]->Sumw2(); // Upewniamy się, że błędy są poprawnie przeliczone dla regeneracji
@@ -559,6 +559,17 @@ void regeneration_cross_section_after_DC_displacement(TString root_file_date)
   h_R_charged_no_corr["Regeneration"]->Scale(scaling_factor_lumi);
   h_R_neutral_no_corr["MC sum"]->Scale(scaling_factor_lumi);
   h_R_neutral_no_corr["Regeneration"]->Scale(scaling_factor_lumi);
+
+  double scaling_factor_data = h_rho_charged_no_corr["Data"]->GetEntries() / h_rho_charged_no_corr["MC sum"]->Integral(0, h_rho_charged_no_corr["MC sum"]->GetNbinsX() + 1);
+
+    h_rho_charged_no_corr["MC sum"]->Scale(scaling_factor_data); // Skaluje MC do danych
+  h_rho_charged_no_corr["Regeneration"]->Scale(scaling_factor_data);
+  h_rho_neutral_no_corr["MC sum"]->Scale(scaling_factor_data);
+  h_rho_neutral_no_corr["Regeneration"]->Scale(scaling_factor_data);
+  h_R_charged_no_corr["MC sum"]->Scale(scaling_factor_data);
+  h_R_charged_no_corr["Regeneration"]->Scale(scaling_factor_data);
+  h_R_neutral_no_corr["MC sum"]->Scale(scaling_factor_data);
+  h_R_neutral_no_corr["Regeneration"]->Scale(scaling_factor_data);
 
   KloeTools::plot_ratio_and_save(h_rho_charged_no_corr["Data"], h_rho_charged_no_corr["MC sum"], h_rho_charged_no_corr["Regeneration"], "Ratio: rho_charged", "img/ratio_rho_charged.png");
   KloeTools::plot_ratio_and_save(h_rho_neutral_no_corr["Data"], h_rho_neutral_no_corr["MC sum"], h_rho_neutral_no_corr["Regeneration"], "Ratio: rho_neutral", "img/ratio_rho_neutral.png");
@@ -588,8 +599,16 @@ void regeneration_cross_section_after_DC_displacement(TString root_file_date)
   h_corr_rho_dt_charged["Regeneration"]->Add(h_corr_rho_dt_neutral["Regeneration"]);
   h_corr_R_dt_charged["Regeneration"]->Add(h_corr_R_dt_neutral["Regeneration"]);
 
-  TH2 *h_ratio_rho_dt = KloeTools::plot_ratio_2D_and_save(h_corr_rho_dt_charged["Data"], h_corr_rho_dt_charged["MC sum"], h_corr_rho_dt_charged["Regeneration"], "Ratio: rho_charged vs dt", "img/ratio_rho_charged_dt.png");
-  TH2 *h_ratio_R_dt = KloeTools::plot_ratio_2D_and_save(h_corr_R_dt_charged["Data"], h_corr_R_dt_charged["MC sum"], h_corr_R_dt_charged["Regeneration"], "Ratio: R_charged vs dt", "img/ratio_R_charged_dt.png");
+  h_corr_rho_dt_charged["Data"]->GetYaxis()->SetTitle("#rho [cm]");
+  h_corr_R_dt_charged["Data"]->GetYaxis()->SetTitle("R [cm]");
+  h_corr_rho_dt_charged["MC sum"]->GetYaxis()->SetTitle("#rho [cm]");
+  h_corr_R_dt_charged["MC sum"]->GetYaxis()->SetTitle("R [cm]");
+  h_corr_rho_dt_charged["Regeneration"]->GetYaxis()->SetTitle("#rho [cm]");
+  h_corr_R_dt_charged["Regeneration"]->GetYaxis()->SetTitle("R [cm]");
+  
+
+  TH2 *h_ratio_rho_dt = KloeTools::plot_ratio_2D_and_save(h_corr_rho_dt_charged["Data"], h_corr_rho_dt_charged["MC sum"], h_corr_rho_dt_charged["Regeneration"], "Ratio: #Deltat vs. #rho", "img/ratio_rho_charged_dt.png");
+  TH2 *h_ratio_R_dt = KloeTools::plot_ratio_2D_and_save(h_corr_R_dt_charged["Data"], h_corr_R_dt_charged["MC sum"], h_corr_R_dt_charged["Regeneration"], "Ratio: #Deltat vs. R", "img/ratio_R_charged_dt.png");
 
   TFile output_file_ratio("results/regeneration_cross_section_corr_factors.root", "RECREATE");
   h_ratio_rho_dt->Write("h_ratio_rho_dt");

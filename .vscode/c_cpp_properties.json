@@ -4,7 +4,8 @@
             "name": "Linux",
             "includePath": [
                 "${workspaceFolder}/**",
-                "/home/g/gamrat/KLOE/Include/Codes/inc"
+                "/data/ssd/gamrat/KLOE/Include/Codes/inc/**",
+                "/data/4/users/gamrat/root_dirs/install_root/include/**"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/clang",
