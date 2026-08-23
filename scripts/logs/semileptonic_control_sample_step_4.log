@@ -8,7 +8,7 @@ Loading shared library...
 Loaded LibRec.so. Project is finally consistent ;-)
 
 
-Processing semileptonic_control_sample.cpp+("hal", "SEMILEPTONIC", 450, 4, true)...
+Processing semileptonic_control_sample.cpp+("hal", "SEMILEPTONIC", 500, 4, true)...
 Info in <TUnixSystem::ACLiC>: creating shared library /data/ssd/gamrat/python-kloe-analysis/scripts/.root_build/semileptonic_control_sample_cpp.so
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys_SEMILEPTONIC_NoSmearing_1.root
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys_SEMILEPTONIC_NoSmearing_10.root
@@ -216,7 +216,7 @@ Info in <TUnixSystem::ACLiC>: creating shared library /data/ssd/gamrat/python-kl
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys_SEMILEPTONIC_NoSmearing_97.root
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys_SEMILEPTONIC_NoSmearing_98.root
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys_SEMILEPTONIC_NoSmearing_99.root
-[!] Ostrzeżenie: Zażądano 450 plików z ALL_PHYS_SEMILEPTONIC_NoSmearing/, ale znaleziono tylko 206.
+[!] Ostrzeżenie: Zażądano 500 plików z ALL_PHYS_SEMILEPTONIC_NoSmearing/, ale znaleziono tylko 206.
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS2_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys2_SEMILEPTONIC_NoSmearing_1.root
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS2_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys2_SEMILEPTONIC_NoSmearing_10.root
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS2_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys2_SEMILEPTONIC_NoSmearing_11.root
@@ -288,7 +288,7 @@ Info in <TUnixSystem::ACLiC>: creating shared library /data/ssd/gamrat/python-kl
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS2_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys2_SEMILEPTONIC_NoSmearing_71.root
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS2_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys2_SEMILEPTONIC_NoSmearing_8.root
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS2_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys2_SEMILEPTONIC_NoSmearing_9.root
-[!] Ostrzeżenie: Zażądano 450 plików z ALL_PHYS2_SEMILEPTONIC_NoSmearing/, ale znaleziono tylko 71.
+[!] Ostrzeżenie: Zażądano 500 plików z ALL_PHYS2_SEMILEPTONIC_NoSmearing/, ale znaleziono tylko 71.
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS3_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys3_SEMILEPTONIC_NoSmearing_1.root
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS3_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys3_SEMILEPTONIC_NoSmearing_10.root
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS3_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys3_SEMILEPTONIC_NoSmearing_11.root
@@ -365,7 +365,7 @@ Info in <TUnixSystem::ACLiC>: creating shared library /data/ssd/gamrat/python-kl
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS3_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys3_SEMILEPTONIC_NoSmearing_76.root
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS3_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys3_SEMILEPTONIC_NoSmearing_8.root
 [+] Dodano do chain (MC): /data/ssd/gamrat/root_files/hal/ALL_PHYS3_SEMILEPTONIC_NoSmearing/mk0_initial_analysis_all_phys3_SEMILEPTONIC_NoSmearing_9.root
-[!] Ostrzeżenie: Zażądano 450 plików z ALL_PHYS3_SEMILEPTONIC_NoSmearing/, ale znaleziono tylko 76.
+[!] Ostrzeżenie: Zażądano 500 plików z ALL_PHYS3_SEMILEPTONIC_NoSmearing/, ale znaleziono tylko 76.
 [+] Dodano do chain (DATA): /data/ssd/gamrat/root_files/hal/DATA_SEMILEPTONIC_NoSmearing/dk0_initial_analysis_SEMILEPTONIC_NoSmearing_1.root
 [+] Dodano do chain (DATA): /data/ssd/gamrat/root_files/hal/DATA_SEMILEPTONIC_NoSmearing/dk0_initial_analysis_SEMILEPTONIC_NoSmearing_10.root
 [+] Dodano do chain (DATA): /data/ssd/gamrat/root_files/hal/DATA_SEMILEPTONIC_NoSmearing/dk0_initial_analysis_SEMILEPTONIC_NoSmearing_100.root
@@ -730,30 +730,31 @@ Info in <TUnixSystem::ACLiC>: creating shared library /data/ssd/gamrat/python-kl
 [+] Dodano do chain (DATA): /data/ssd/gamrat/root_files/hal/DATA_SEMILEPTONIC_NoSmearing/dk0_initial_analysis_SEMILEPTONIC_NoSmearing_97.root
 [+] Dodano do chain (DATA): /data/ssd/gamrat/root_files/hal/DATA_SEMILEPTONIC_NoSmearing/dk0_initial_analysis_SEMILEPTONIC_NoSmearing_98.root
 [+] Dodano do chain (DATA): /data/ssd/gamrat/root_files/hal/DATA_SEMILEPTONIC_NoSmearing/dk0_initial_analysis_SEMILEPTONIC_NoSmearing_99.root
-[!] Ostrzeżenie: Zażądano 450 plików z DATA, ale znaleziono tylko 364.
-[+] Total entries in chain: 171613031
+[!] Ostrzeżenie: Zażądano 500 plików z DATA, ale znaleziono tylko 364.
+[+] Total entries in chain: 171149417
 [+] Starting event loop...
 [+] Liczba plików w TChain: 353
 [+] Liczba plików w TChain: 364
 [+] Number of MC files: 353
 [+] Number of Data files: 364
 [+] Luminosity correction factor: 0.977573
-[+] Initial events (mcflag==1 && (mctruth == -1 || mctruth == 0 || mctruth == 4)): 162305933
-[+] Events after removing errors (mcflag==1 && (mctruth == 0 || mctruth == 4)): 38081415
-[+] Events after selection (mcflag==1 && (mctruth == 4)): 5808136
+[+] Initial events (mcflag==1 && (mctruth == -1 || mctruth == 0 || mctruth == 4)): 161847591
+[+] Events after removing errors (mcflag==1 && (mctruth == 0 || mctruth == 4)): 37975106
+[+] Events after selection (mcflag==1 && (mctruth == 4)): 5791809
 [+] Event loop finished. Writing histograms to files...
 [+] Making MC sum
 [+] Channel: Data, Count: 290246
-[+] Channel: Signal, Count: 229
-[+] Channel: Regeneration, Count: 977
-[+] Channel: Omega, Count: 3992
-[+] Channel: 3pi0, Count: 4758
-[+] Channel: Semileptonic, Count: 298596
-[+] Channel: Other, Count: 5689
-[+] Channel: pi+pi-pi+pi-, Count: 0
-[+] Channel: MC sum, Count: 314241
+[+] Channel: Signal, Count: 435
+[+] Channel: Regeneration, Count: 974
+[+] Channel: Omega, Count: 3980
+[+] Channel: 3pi0, Count: 4742
+[+] Channel: Semileptonic, Count: 297866
+[+] Channel: Other, Count: 5671
+[+] Channel: pi+pi-pi+pi-, Count: 1
+[+] Channel: MC sum, Count: 313669
 
 [+] Cut step: 4
-[+] Semileptonic Efficiency: 5.1410%
-[+] Semileptonic Purity: 95.0213%
+[+] Semileptonic Efficiency: 5.1429%
+[+] Semileptonic Purity: 94.9619%
+[+] Plain correction factor: 1.00001.000000
 (int) 0

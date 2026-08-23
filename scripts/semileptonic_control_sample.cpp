@@ -360,6 +360,13 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
     if (step >= 4)
       signalCut = (abs(u()) <= 8.085754304 && abs(v()) <= 11.514665004);
 
+    double invMassChCentered = Kchrec[5] - 497.605; // Mass of charged kaon in MeV/c^2
+    if (step >= 5)
+      signalCut = signalCut && (abs(invMassChCentered) < 3 * 0.879);
+
+    if (step >= 6)
+      signalCut = signalCut && (*Chi2SignalKinFit < 30.0);
+
     bool clusNum = (*goodClustersTriKinFitSize == 5);
 
     if (!isEvent)
@@ -628,16 +635,22 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
   std::cout << "[+] Semileptonic Purity: " << SemileptonicPurity * 100 << "%" << std::endl;
 
   // Calculating corrections based on the four gamma inv mass distribution
-  histograms1D[HistogramType::CHARGED_INV_MASS]["MC sum"]->Sumw2();
-  histograms1D[HistogramType::CHARGED_INV_MASS]["Data"]->Sumw2();
-  TH1 *dataWithoutBackground = (TH1*)histograms1D[HistogramType::CHARGED_INV_MASS]["Data"]->Clone("data_without_background");
-  TH1 *mcSumWithoutSemi = (TH1*)histograms1D[HistogramType::CHARGED_INV_MASS]["MC sum"]->Clone("mc_sum_without_semileptonic");
+  histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["MC sum"]->Sumw2();
+  histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["Data"]->Sumw2();
+  TH1 *dataWithoutBackground = (TH1*)histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["Data"]->Clone("data_without_background");
+  TH1 *mcSumWithoutSemi = (TH1*)histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["MC sum"]->Clone("mc_sum_without_semileptonic");
 
-  mcSumWithoutSemi->Add(histograms1D[HistogramType::CHARGED_INV_MASS]["Semileptonic"], -1.0);
+  mcSumWithoutSemi->Add(histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["Semileptonic"], -1.0);
   dataWithoutBackground->Add(mcSumWithoutSemi, -1.0);
 
+  Double_t dataSemiIntegral = dataWithoutBackground->Integral(0, dataWithoutBackground->GetNbinsX() + 1);
+  Double_t mcSemiIntegral = histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["Semileptonic"]->Integral(0, histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["Semileptonic"]->GetNbinsX() +1);
+
+  Double_t plainCorrectionFactor = 1.0;//dataSemiIntegral / mcSemiIntegral;
+  std::cout << "[+] Plain correction factor: " << plainCorrectionFactor << std::setprecision(6) << plainCorrectionFactor << std::endl;
+
   TH1 *corrFactors = (TH1 *)dataWithoutBackground->Clone("correction_factors");
-  corrFactors->Divide(dataWithoutBackground, histograms1D[HistogramType::CHARGED_INV_MASS]["Semileptonic"]);
+  corrFactors->Divide(dataWithoutBackground, histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["Semileptonic"], 1.0, plainCorrectionFactor);
 
   int numBins = corrFactors->GetNbinsX();
 
@@ -679,8 +692,8 @@ int semileptonic_control_sample(const std::string &host, const std::string &hypo
   dataWithoutBackground->SetLineColor(KLOE::channColor.at("Data"));
   dataWithoutBackground->Draw("PE1");
 
-  histograms1D[HistogramType::CHARGED_INV_MASS]["Semileptonic"]->SetLineColor(KLOE::channColor.at("Semileptonic"));
-  histograms1D[HistogramType::CHARGED_INV_MASS]["Semileptonic"]->Draw("HIST SAME");
+  histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["Semileptonic"]->SetLineColor(KLOE::channColor.at("Semileptonic"));
+  histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["Semileptonic"]->Draw("HIST SAME");
 
   cDataSubt->SaveAs((img_path + "data_minus_mc_sum.svg").c_str());
   if (outputFilePtr) cDataSubt->Write("", TObject::kOverwrite);

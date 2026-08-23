@@ -374,6 +374,13 @@ int three_pi0_control_sample(const std::string &host, const std::string &hypothe
                                                   trk1, trk2,
                                                   *Bx, *By, *Bz, *minv4gam, KnerecSix[5], ellipse_cut, "THREE_PI0", step);
 
+    if (step >= 5)
+      signalCut = signalCut && (abs(u()) <= 8.085754304 && abs(v()) <= 11.514665004);
+
+    if (step >= 6)
+      signalCut = signalCut && (*Chi2SignalKinFit < 30.0);
+    
+
     bool clusterEnergyCut = gammaMomTriKinFit1[3] >= cluEnergyThreshold &&         
                             gammaMomTriKinFit2[3] >= cluEnergyThreshold &&
                             gammaMomTriKinFit3[3] >= cluEnergyThreshold && 
@@ -773,16 +780,23 @@ int three_pi0_control_sample(const std::string &host, const std::string &hypothe
   std::cout << "[+] ThreePi0 Purity: " << ThreePi0Purity * 100 << "%" << std::endl;
 
   // Calculating corrections based on the four gamma inv mass distribution
-  histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["MC sum"]->Sumw2();
-  histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["Data"]->Sumw2();
-  TH1 *dataWithoutBackground = (TH1*)histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["Data"]->Clone("data_without_background");
-  TH1 *mcSumWithout3pi0 = (TH1*)histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["MC sum"]->Clone("mc_sum_without_3pi0");
+  histograms1D[HistogramType::CHARGED_INV_MASS]["MC sum"]->Sumw2();
+  histograms1D[HistogramType::CHARGED_INV_MASS]["Data"]->Sumw2();
+  TH1 *dataWithoutBackground = (TH1*)histograms1D[HistogramType::CHARGED_INV_MASS]["Data"]->Clone("data_without_background");
+  TH1 *mcSumWithout3pi0 = (TH1*)histograms1D[HistogramType::CHARGED_INV_MASS]["MC sum"]->Clone("mc_sum_without_3pi0");
 
-  mcSumWithout3pi0->Add(histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["3pi0"], -1.0);
+  mcSumWithout3pi0->Add(histograms1D[HistogramType::CHARGED_INV_MASS]["3pi0"], -1.0);
   dataWithoutBackground->Add(mcSumWithout3pi0, -1.0);
 
+  Double_t dataIntegral = dataWithoutBackground->Integral(0, dataWithoutBackground->GetNbinsX() + 1);
+  Double_t mcSumIntegral = histograms1D[HistogramType::CHARGED_INV_MASS]["3pi0"]->Integral(0, histograms1D[HistogramType::CHARGED_INV_MASS]["3pi0"]->GetNbinsX() + 1);
+
+  Double_t plainCorrectionFactor = 1.0;//(mcSumIntegral > 0) ? dataIntegral / mcSumIntegral : 1.0;
+
+  std::cout << "[+] Plain correction factor: " << plainCorrectionFactor << std::endl;
+
   TH1 *corrFactors = (TH1 *)dataWithoutBackground->Clone("correction_factors");
-  corrFactors->Divide(dataWithoutBackground, histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["3pi0"]);
+  corrFactors->Divide(dataWithoutBackground, histograms1D[HistogramType::CHARGED_INV_MASS]["3pi0"], 1.0, plainCorrectionFactor);
 
   int numBins = corrFactors->GetNbinsX();
 
@@ -826,8 +840,8 @@ int three_pi0_control_sample(const std::string &host, const std::string &hypothe
   dataWithoutBackground->SetLineColor(KLOE::channColor.at("Data"));
   dataWithoutBackground->Draw("PE1");
 
-  histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["3pi0"]->SetLineColor(KLOE::channColor.at("3pi0"));
-  histograms1D[HistogramType::NEUTRAL_FOUR_GAMMA_INV_MASS]["3pi0"]->Draw("HIST SAME");
+  histograms1D[HistogramType::CHARGED_INV_MASS]["3pi0"]->SetLineColor(KLOE::channColor.at("3pi0"));
+  histograms1D[HistogramType::CHARGED_INV_MASS]["3pi0"]->Draw("HIST SAME");
 
   cDataSubt->SaveAs((img_path + "data_minus_mc_sum.svg").c_str());
   if (outputFilePtr) cDataSubt->Write("", TObject::kOverwrite); // Zapisz canvas do pliku root

@@ -254,6 +254,11 @@ namespace KloeTools
           return false;
     }
 
+    if (hypothesis == "THREE_PI0") 
+      if (!ellipse_cut(minv4gam - 497.611, KnerecSix_5 - 497.611))
+        if (step >= 4)
+          return false; // Wykorzystanie stałej masy K0
+
     return true; // Zdarzenie przeszło pomyślnie!
   }
 
